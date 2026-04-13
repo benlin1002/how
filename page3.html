@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 相向運動問題 - 互動教學動畫</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="badge">單元 5-1 (三)</div>
+            <h1>相向運動互動動畫</h1>
+            <p class="subtitle">相隔一段距離，同時相向而行，觀察距離縮減的過程</p>
+        </header>
+
+        <main>
+            <!-- Data Dashboard -->
+            <section class="dashboard">
+                <div class="stat-card">
+                    <span class="stat-label">經過時間</span>
+                    <div id="time-val" class="stat-value">0</div>
+                    <span class="stat-unit">分鐘</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">小哲 跑了 (56m/分)</span>
+                    <div id="dist-l-val" class="stat-value">0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">君君 跑了 (64m/分)</span>
+                    <div id="dist-r-val" class="stat-value">0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">兩人間餘距離</span>
+                    <div id="gap-val" class="stat-value highlight">960</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+            </section>
+
+            <!-- Visual Stage -->
+            <section class="visualizer-card">
+                <div class="stage" id="animation-stage">
+                    <div class="track-container">
+                        <div class="track-row">
+                            <div class="track" id="track-main">
+                                <!-- Xiao Zhe (Starts from Left) -->
+                                <div class="cargo blue" id="cargo-l" style="left: 0;">
+                                    <span class="cargo-icon">👦</span>
+                                </div>
+                                <!-- Jun Jun (Starts from Right) -->
+                                <div class="cargo pink" id="cargo-r" style="right: 0; left: auto;">
+                                    <span class="cargo-icon">👧</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meeting Gap Line -->
+                    <div id="meeting-gap">
+                        <div class="gap-label" id="gap-label-text">距離: 960m</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="control-panel slider-container">
+                <div class="slider-header">
+                    <span class="slider-label">拖動時間軸</span>
+                    <span class="slider-hint">共 8 分鐘</span>
+                </div>
+                <input type="range" id="time-slider" min="0" max="8" value="0" step="1" class="modern-slider">
+                <div class="slider-marks">
+                    <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 min</span>
+                </div>
+                
+                <div class="nav-controls" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="page2.html" class="btn btn-outline" style="text-decoration: none;">
+                        ⬅ <span>上一題</span>
+                    </a>
+                    <button id="btn-reset" class="btn btn-outline">
+                        <span>🔄</span> 重設回起點
+                    </button>
+                    <a href="page4.html" class="btn btn-primary" style="text-decoration: none;">
+                        <span>下一題</span> ➔
+                    </a>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="info-panel">
+                <div id="result-box" class="formula-card hidden">
+                    <div class="formula-title">💡 數學小解析</div>
+                    <div class="formula-context">
+                        960 ÷ (<span style="color:#3b82f6">56</span> + <span style="color:#ec4899">64</span>) 
+                        = 960 ÷ 120 = <span class="highlight-math">8</span> 分鐘
+                    </div>
+                    <p class="description">
+                        小哲和君君每分鐘合起來可以縮短 <span class="highlight-math">120</span> 公尺的距離。
+                        所以全部 960 公尺只需要 8 分鐘就會相遇！
+                    </p>
+                </div>
+                <div id="guide-box" class="formula-card">
+                    <div class="formula-title">📖 教學重點</div>
+                    <p class="description">
+                        小哲速率：56 公尺/分 <br>
+                        君君速率：64 公尺/分 <br>
+                        兩人間的距離，每分鐘都減少 (56+64) 公尺。
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 數位數學教材庫 - 相向相遇篇</p>
+        </footer>
+    </div>
+
+    <script src="main3.js"></script>
+</body>
+</html>

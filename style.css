@@ -1,0 +1,602 @@
+:root {
+    --primary: #6366f1; /* Indigo */
+    --secondary: #10b981; /* Emerald/Teal */
+    --accent: #f59e0b; /* Amber/Orange */
+    --bg-light: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --track-color: #e2e8f0;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans TC', 'Outfit', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Dashboard */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: #f1f5f9;
+    padding: 1.2rem;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.stat-value.highlight {
+    color: var(--accent);
+}
+
+/* Main Animation Stage */
+.visualizer-card {
+    background: #1e293b; /* Dark theme for the stage */
+    border-radius: 20px;
+    padding: 2.5rem 1.5rem;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.stage {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.track-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.track-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.track-label {
+    width: 60px;
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.track {
+    flex: 1;
+    height: 12px;
+    background: #334155;
+    border-radius: 99px;
+    position: relative;
+    overflow: visible;
+}
+
+/* Conveyor scrolling effect */
+.track::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(90deg, transparent 50%, rgba(255,255,255,0.1) 50%);
+    background-size: 20px 100%;
+    animation: scroll 1s linear infinite;
+    animation-play-state: paused;
+}
+
+.track.running::after {
+    animation-play-state: running;
+}
+
+@keyframes scroll {
+    from { background-position: 0 0; }
+    to { background-position: 20px 0; }
+}
+
+.cargo {
+    position: absolute;
+    top: -24px;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 10;
+    transition: transform 0.1s linear;
+}
+
+/* Start & Guide Lines */
+.start-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255,255,255,0.4);
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+}
+
+.start-label {
+    position: absolute;
+    bottom: -25px;
+    color: white;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.cargo.a { border-bottom: 4px solid var(--primary); }
+.cargo.b { border-bottom: 4px solid var(--secondary); }
+.cargo.pink { border-bottom: 4px solid #ec4899; }
+.cargo.blue { border-bottom: 4px solid #3b82f6; }
+
+.cargo-icon {
+    font-size: 1.5rem;
+}
+
+/* Sum Indicator (Page 2) */
+#sum-indicator {
+    position: absolute;
+    height: 4px;
+    background: linear-gradient(90deg, #ec4899, #3b82f6);
+    top: 145px;
+    left: 50%;
+    width: 0;
+    z-index: 5;
+    display: none;
+    border-radius: 99px;
+}
+
+/* Meeting Gap (Page 3) */
+#meeting-gap {
+    position: absolute;
+    height: 2px;
+    border-top: 2px dashed #94a3b8;
+    top: 105px;
+    left: 0;
+    width: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+}
+
+/* Escalator / Moving Walkway (Page 4) */
+.conveyor-belt {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 60px;
+    background: #475569;
+    border-radius: 8px;
+    transform: translateY(-50%);
+    overflow: hidden;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.conveyor-marks {
+    width: 200%;
+    height: 100%;
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.05) 40px,
+        rgba(255,255,255,0.05) 80px
+    );
+    animation: conveyor-move 2s linear infinite;
+    animation-play-state: paused;
+}
+
+.track.running .conveyor-marks {
+    animation-play-state: running;
+}
+
+@keyframes conveyor-move {
+    from { transform: translateX(0); }
+    to { transform: translateX(-80px); }
+}
+
+.vector-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.vector {
+    height: 8px;
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.vector::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    border-left: 8px solid currentColor;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+}
+
+.vector.walkway { background: #3b82f6; color: #3b82f6; width: 30%; }
+.vector.walking { background: #10b981; color: #10b981; width: 40%; }
+.vector.total { background: #f59e0b; color: #f59e0b; width: 70%; height: 12px; }
+
+/* Age Problems (Page 6, 7, 8) */
+.age-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 2rem;
+}
+
+.age-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.age-table th, .age-table td {
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.age-table th { background: #f1f5f9; font-weight: 700; color: var(--text-muted); }
+.active-col { background: rgba(99, 102, 241, 0.05); }
+
+/* Segment Diagram */
+.segment-container {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.segment-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.segment-label {
+    width: 60px;
+    font-weight: 700;
+    color: white;
+}
+
+.segments {
+    display: flex;
+    gap: 2px;
+}
+
+.age-unit {
+    width: 40px;
+    height: 30px;
+    background: #f59e0b;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: white;
+    font-weight: 700;
+}
+
+.age-unit.brother { background: #10b981; }
+
+.diff-block {
+    height: 30px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 2px dashed #ef4444;
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.diff-block::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    right: 0;
+    height: 10px;
+    border-left: 2px solid #ef4444;
+    border-right: 2px solid #ef4444;
+    border-bottom: 2px solid #ef4444;
+}
+
+/* Average Problems (Page 10, 11, 12) */
+.bar-chart-container {
+    height: 300px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 20px 40px;
+    position: relative;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.bar-item {
+    width: 60px;
+    background: var(--primary);
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    transition: height 0.3s ease;
+}
+
+.bar-label {
+    position: absolute;
+    bottom: -30px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.bar-value {
+    position: absolute;
+    top: -25px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.avg-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-top: 2px dashed #f43f5e;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.avg-line-label {
+    position: absolute;
+    right: 10px;
+    top: -25px;
+    color: #f43f5e;
+    font-weight: 700;
+    background: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.highlight-bg {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+}
+
+/* Controls & Slider */
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.slider-container {
+    width: 100%;
+}
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.slider-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.slider-hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.modern-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 12px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    outline: none;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.modern-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 4px solid white;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.modern-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    background: #4f46e5;
+}
+
+.slider-marks {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 5px;
+}
+
+.slider-marks span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.btn {
+    padding: 0.8rem 1.8rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: #4f46e5; transform: scale(1.05); }
+
+.btn-outline { background: transparent; border: 2px solid #e2e8f0; color: var(--text-muted); }
+.btn-outline:hover { background: #f1f5f9; color: var(--text-main); }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Info Panel */
+.info-panel {
+    border-top: 2px solid #f1f5f9;
+    padding-top: 2rem;
+}
+
+.formula-card {
+    background: rgba(99, 102, 241, 0.05);
+    border-left: 4px solid var(--primary);
+    padding: 1.5rem;
+    border-radius: 0 16px 16px 0;
+}
+
+.formula-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.formula-context {
+    font-size: 1.4rem;
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.description {
+    color: var(--text-muted);
+}
+
+.highlight-math {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Utility */
+.hidden { display: none !important; }
+
+@media (max-width: 600px) {
+    .dashboard { grid-template-columns: 1fr 1fr; }
+    .app-container { padding: 1.5rem; }
+}

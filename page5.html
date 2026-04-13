@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 逆向速率問題 - 互動教學動畫</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="badge">單元 5-1 (五)</div>
+            <h1>逆向速率互動動畫</h1>
+            <p class="subtitle">觀察人在電扶梯上「反方向」行走時的速度抵銷效果</p>
+        </header>
+
+        <main>
+            <!-- Data Dashboard -->
+            <section class="dashboard">
+                <div class="stat-card">
+                    <span class="stat-label">經過時間</span>
+                    <div id="time-val" class="stat-value">0</div>
+                    <span class="stat-unit">分鐘</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">電扶梯阻力 (30m/分)</span>
+                    <div id="dist-platform-val" class="stat-value">0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">檢修員行走 (45m/分)</span>
+                    <div id="dist-walk-val" class="stat-value">0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">實際前進距離</span>
+                    <div id="total-dist-val" class="stat-value highlight">0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+            </section>
+
+            <!-- Visual Stage -->
+            <section class="visualizer-card">
+                <div class="stage" id="animation-stage">
+                    <!-- Moving Platform (Escalator - Moving Right) -->
+                    <div class="conveyor-belt" id="conveyor">
+                        <div class="conveyor-marks" style="animation-direction: reverse;"></div>
+                    </div>
+
+                    <div class="track-container">
+                        <div class="track-row">
+                            <div class="track" id="track-platform" style="background: transparent;">
+                                <!-- Repairman (Moves Left slower than walking speed) -->
+                                <div class="cargo blue" id="cargo-person" style="right: 15%; left: auto;">
+                                    <span class="cargo-icon">👷</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Velocity Vectors (Opposite Directions) -->
+                    <div class="vector-container" style="position: absolute; bottom: 20px; left: 10%; right: 10%;">
+                        <div class="vector walkway" id="v-walkway" style="background: #f87171; color: #f87171; align-self: flex-end; transform: scaleX(-1);">
+                            <span class="vector-label" style="transform: scaleX(-1); left: auto; right: 10px;">電扶梯阻力 (30m/分)</span>
+                        </div>
+                        <div class="vector walking" id="v-walking" style="align-self: flex-start;">
+                            <span class="vector-label">行走速度 (45m/分)</span>
+                        </div>
+                        <div class="vector total" id="v-total" style="align-self: flex-start; background: #fbbf24; color: #fbbf24; width: 33%;">
+                            <span class="vector-label">實際進度 (15m/分)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="control-panel slider-container">
+                <div class="slider-header">
+                    <span class="slider-label">拖動時間軸</span>
+                    <span class="slider-hint">努力往回跑中...</span>
+                </div>
+                <input type="range" id="time-slider" min="0" max="4" value="0" step="1" class="modern-slider">
+                <div class="slider-marks">
+                    <span>0</span><span>1</span><span>2</span><span>3</span><span>4 min</span>
+                </div>
+                
+                <div class="nav-controls" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="page4.html" class="btn btn-outline" style="text-decoration: none;">
+                        ⬅ <span>上一題</span>
+                    </a>
+                    <button id="btn-reset" class="btn btn-outline">
+                        <span>🔄</span> 重設回起點
+                    </button>
+                    <a href="page6.html" class="btn btn-primary" style="text-decoration: none;">
+                        <span>下一題</span> ➔
+                    </a>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="info-panel">
+                <div id="result-box" class="formula-card hidden">
+                    <div class="formula-title">💡 數學小解析</div>
+                    <div class="formula-context">
+                        (45 - 30) × 4 = <span class="highlight-math">60</span> 公尺
+                    </div>
+                    <p class="description">
+                        當行走方向與電扶梯相反時，速率會互相抵銷。
+                        檢修員的實際速率 = **行走速率 - 電扶梯速率**。
+                        每分鐘前進 15 公尺，所以 4 分鐘後共前進了 60 公尺。
+                    </p>
+                </div>
+                <div id="guide-box" class="formula-card">
+                    <div class="formula-title">📖 教學重點</div>
+                    <p class="description">
+                        電扶梯速率：30 公尺/分 (向右) <br>
+                        檢修員速率：45 公尺/分 (向左) <br>
+                        反方向移動時，分速相減。
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 數位數學教材庫 - 逆向速率篇</p>
+        </footer>
+    </div>
+
+    <script src="main5.js"></script>
+</body>
+</html>

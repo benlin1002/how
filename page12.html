@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 平均問題 - 二群體合併推算</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="badge">單元 5-1 (十二)</div>
+            <h1>二個群體的平均問題</h1>
+            <p class="subtitle">將不同規模的群體合併時，新的平均值會如何變化？</p>
+        </header>
+
+        <main>
+            <!-- Dashboard -->
+            <section class="dashboard" style="grid-template-columns: 1fr 1fr 1fr;">
+                <div class="stat-card">
+                    <span class="stat-label">群體 A (3科) 平均</span>
+                    <div class="stat-value">83</div>
+                    <span class="stat-unit">分</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">群體 B (2科) 平均</span>
+                    <div class="stat-value">88</div>
+                    <span class="stat-unit">分</span>
+                </div>
+                <div class="stat-card" style="border: 2px solid var(--accent);">
+                    <span class="stat-label">五科總平均</span>
+                    <div id="final-avg" class="stat-value highlight">？</div>
+                    <span class="stat-unit">分</span>
+                </div>
+            </section>
+
+            <!-- Visual Comparison Area -->
+            <section class="visualizer-card">
+                <div class="bar-chart-container" id="merge-stage" style="height: 320px; gap: 5px;">
+                    <!-- A Group -->
+                    <div class="bar-item" id="bar-a1" style="background:#6366f1; height: 166px;"><span class="bar-label">國語</span></div>
+                    <div class="bar-item" id="bar-a2" style="background:#6366f1; height: 166px;"><span class="bar-label">社會</span></div>
+                    <div class="bar-item" id="bar-a3" style="background:#6366f1; height: 166px;"><span class="bar-label">英文</span></div>
+                    
+                    <!-- Separator -->
+                    <div style="width: 20px;"></div>
+
+                    <!-- B Group -->
+                    <div class="bar-item" id="bar-b1" style="background:#10b981; height: 176px;"><span class="bar-label">數學</span></div>
+                    <div class="bar-item" id="bar-b2" style="background:#10b981; height: 176px;"><span class="bar-label">自然</span></div>
+
+                    <!-- Average Line for All (initially hidden) -->
+                    <div class="avg-line" id="total-avg-line" style="bottom: 0px; display: none;">
+                        <div class="avg-line-label">五科平均 85 分</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="control-panel slider-container">
+                <div class="slider-header">
+                    <span class="slider-label">合併群體觀察變化</span>
+                </div>
+                <div style="display: flex; justify-content: center; margin: 1rem 0;">
+                    <button id="btn-merge" class="btn btn-primary">
+                        <span>🚀 合併計算總平均</span>
+                    </button>
+                    <button id="btn-reset" class="btn btn-outline" style="margin-left: 1rem;">
+                        <span>🔄</span> 重置
+                    </button>
+                </div>
+                
+                <div class="nav-controls" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="page11.html" class="btn btn-outline" style="text-decoration: none;">
+                        ⬅ <span>上一題</span>
+                    </a>
+                    <button class="btn btn-primary" disabled>
+                        <span>恭喜完成本單元！🏅</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="info-panel">
+                <div id="result-box" class="formula-card hidden">
+                    <div class="formula-title">💡 群體合併公式</div>
+                    <div class="formula-context">
+                        (83 × 3) + (88 × 2) = 249 + 176 = 425 (總分)<br>
+                        425 ÷ 5 = <span class="highlight-math">85</span> 分
+                    </div>
+                    <p class="description">
+                        當兩個不同平均的群體合併時，新的平均會落在兩者之間（83 到 88 之間）。<br>
+                        因為 83 分的有三科（佔比較多），所以新的平均會比較靠近 83 分那一端喔！
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 數位數學教材庫 - 平均群體篇</p>
+        </footer>
+    </div>
+
+    <script src="main12.js"></script>
+</body>
+</html>

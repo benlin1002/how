@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 平均問題 - 三數推算</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="badge">單元 5-1 (十)</div>
+            <h1>三個數的平均問題</h1>
+            <p class="subtitle">根據「平均值」與「已知數值」，逆向推算未知的成員花費</p>
+        </header>
+
+        <main>
+            <!-- Dashboard -->
+            <section class="dashboard" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="stat-card">
+                    <span class="stat-label">皮皮花費</span>
+                    <div class="stat-value">190</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">丹丹花費</span>
+                    <div class="stat-value">230</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">妮妮花費</span>
+                    <div id="nini-val" class="stat-value highlight">0</div>
+                </div>
+                <div class="stat-card" style="border: 2px solid #f43f5e;">
+                    <span class="stat-label">目前平均</span>
+                    <div id="current-avg" class="stat-value" style="color:#f43f5e">0</div>
+                </div>
+            </section>
+
+            <!-- Visual Bar Chart -->
+            <section class="visualizer-card">
+                <div class="bar-chart-container" id="chart-stage">
+                    <!-- Average Line -->
+                    <div class="avg-line" id="avg-line">
+                        <div class="avg-line-label">平均 250 元 (標靶)</div>
+                    </div>
+
+                    <div class="bar-item" id="bar-pipi" style="height: 190px;">
+                        <span class="bar-value">190</span>
+                        <span class="bar-label">皮皮</span>
+                    </div>
+                    <div class="bar-item" id="bar-dandan" style="height: 230px;">
+                        <span class="bar-value">230</span>
+                        <span class="bar-label">丹丹</span>
+                    </div>
+                    <div class="bar-item highlight-bg" id="bar-nini" style="height: 0px;">
+                        <span class="bar-value" id="bar-nini-val">0</span>
+                        <span class="bar-label">妮妮</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="control-panel slider-container">
+                <div class="slider-header">
+                    <span class="slider-label">調整妮妮的花費</span>
+                    <span class="slider-hint">直到平均線對齊 250 元</span>
+                </div>
+                <input type="range" id="nini-slider" min="0" max="500" value="0" step="10" class="modern-slider">
+                <div class="slider-marks">
+                    <span>0</span><span>200</span><span>330 (答案)</span><span>500</span>
+                </div>
+                
+                <div class="nav-controls" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="page9.html" class="btn btn-outline" style="text-decoration: none;">
+                        ⬅ <span>上一題</span>
+                    </a>
+                    <button id="btn-reset" class="btn btn-outline">
+                        <span>🔄</span> 重設
+                    </button>
+                    <a href="page11.html" class="btn btn-primary" style="text-decoration: none;">
+                        <span>下一題</span> ➔
+                    </a>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="info-panel">
+                <div id="result-box" class="formula-card hidden">
+                    <div class="formula-title">💡 恭喜！精確分配！</div>
+                    <div class="formula-context">
+                        250 × 3 = 750 (總預算)<br>
+                        750 - 190 - 230 = <span class="highlight-math">330</span> 元
+                    </div>
+                    <p class="description">
+                        當大家都出 250 元時，總預算就是 750 元。<br>
+                        扣掉皮皮和丹丹已經出的部分，妮妮就要負責剩下的 330 元！
+                    </p>
+                </div>
+                <div id="guide-box" class="formula-card">
+                    <div class="formula-title">📖 教學重點</div>
+                    <p class="description">
+                        「平均」代表每個人分配到的份量都一樣多。<br>
+                        所以：<br>
+                        **平均 × 總人數 = 總合**
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 數位數學教材庫 - 平均單元篇</p>
+        </footer>
+    </div>
+
+    <script src="main10.js"></script>
+</body>
+</html>

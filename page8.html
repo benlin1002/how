@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 年齡倍數關係 - 7倍解析</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="badge">單元 5-1 (八)</div>
+            <h1>當哥哥是小文的 7 倍時</h1>
+            <p class="subtitle">觀察 7 倍時的分配，推算出基準量（小文）的年齡</p>
+        </header>
+
+        <main>
+            <!-- Segment Visualization Area -->
+            <section class="visualizer-card" style="min-height: 250px;">
+                <div class="segment-container" id="segment-stage">
+                    <!-- Xiao Wen Segment -->
+                    <div class="segment-row">
+                        <div class="segment-label">小文</div>
+                        <div class="segments" id="wen-segments">
+                            <div class="age-unit">1倍</div>
+                        </div>
+                    </div>
+
+                    <!-- Brother Segment -->
+                    <div class="segment-row">
+                        <div class="segment-label">哥哥</div>
+                        <div class="segments" id="brother-segments">
+                            <div class="age-unit brother">1倍</div>
+                            <div class="age-unit brother">1倍</div>
+                            <div class="age-unit brother">1倍</div>
+                            <div class="age-unit brother">1倍</div>
+                            <div class="age-unit brother">1倍</div>
+                            <div class="age-unit brother">1倍</div>
+                            <div class="age-unit brother">1倍</div>
+                        </div>
+                    </div>
+
+                    <!-- Difference Bracket -->
+                    <div id="diff-indicator" style="position: absolute; right: 0; top: 110px; width: 0;">
+                        <div class="diff-block" id="diff-box">
+                            <span id="diff-text">相差 6 倍</span>
+                            <div class="diff-label">相差 12 歲</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Panel (Formula) -->
+            <section class="info-panel" style="margin-top: 2rem;">
+                <div id="result-box" class="formula-card">
+                    <div class="formula-title">💡 解題思維</div>
+                    <div class="formula-context">
+                        12 ÷ (<span class="secondary-text">7</span> - <span class="primary-text">1</span>) = <span class="highlight-math">2</span> (歲)
+                    </div>
+                    <p class="description">
+                        哥哥比小文多出的 6 倍份量，代表的就是歲數差 **12 歲**。<br>
+                        因此每一份（即小文的年齡）就是 2 歲。<br>
+                        哥哥當時年齡則是 2 × 7 = <span class="highlight-math">14</span> 歲。
+                    </p>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="control-panel slider-container">
+                <div class="nav-controls" style="margin-top: 1rem; display: flex; gap: 1rem;">
+                    <a href="page7.html" class="btn btn-outline" style="text-decoration: none;">
+                        ⬅ <span>上一題</span>
+                    </a>
+                    <a href="page9.html" class="btn btn-primary" style="text-decoration: none;">
+                        <span>下一題</span> ➔
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 數位數學教材庫 - 年齡問題篇</p>
+        </footer>
+    </div>
+
+    <script src="main8.js"></script>
+</body>
+</html>

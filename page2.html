@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 反向運動問題 - 互動教學動畫</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="badge">單元 5-1 (二)</div>
+            <h1>反向運動互動動畫</h1>
+            <p class="subtitle">從同一地點出發，觀察雙方「反向」運動時的距離變化</p>
+        </header>
+
+        <main>
+            <!-- Data Dashboard -->
+            <section class="dashboard">
+                <div class="stat-card">
+                    <span class="stat-label">經過時間</span>
+                    <div id="time-val" class="stat-value">0</div>
+                    <span class="stat-unit">秒</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">小昌 距離 (4m/s)</span>
+                    <div id="dist-l-val" class="stat-value">0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">小平 距離 (6m/s)</span>
+                    <div id="dist-r-val" class="stat-value">0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">兩人總距離</span>
+                    <div id="sum-val" class="stat-value highlight">0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+            </section>
+
+            <!-- Visual Stage -->
+            <section class="visualizer-card">
+                <div class="stage" id="animation-stage">
+                    <!-- Central Start Line -->
+                    <div class="start-line">
+                        <span class="start-label">起點 (0m)</span>
+                    </div>
+
+                    <div class="track-container" style="gap: 5rem;">
+                        <!-- Track for Xiao Chang (Moves Left) -->
+                        <div class="track-row">
+                            <div class="track" id="track-l" style="background: transparent;">
+                                <div class="cargo blue" id="cargo-l" style="left: 50%; margin-left: -24px;">
+                                    <span class="cargo-icon">👦</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Track for Xiao Ping (Moves Right) -->
+                        <div class="track-row">
+                            <div class="track" id="track-r" style="background: transparent;">
+                                <div class="cargo pink" id="cargo-r" style="left: 50%; margin-left: -24px;">
+                                    <span class="cargo-icon">👧</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sum Indicator spanning from Left cargo to Right cargo -->
+                    <div id="sum-indicator">
+                        <div class="sum-label" id="sum-label-text">總距離: 0m</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="control-panel slider-container">
+                <div class="slider-header">
+                    <span class="slider-label">拖動時間軸</span>
+                    <span class="slider-hint">各跑 10 秒</span>
+                </div>
+                <input type="range" id="time-slider" min="0" max="10" value="0" step="1" class="modern-slider">
+                <div class="slider-marks">
+                    <span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span>
+                    <span>6s</span><span>7s</span><span>8s</span><span>9s</span><span>10s</span>
+                </div>
+                
+                <div class="nav-controls" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="index.html" class="btn btn-outline" style="text-decoration: none;">
+                        ⬅ <span>上一題</span>
+                    </a>
+                    <button id="btn-reset" class="btn btn-outline">
+                        <span>🔄</span> 重設回起點
+                    </button>
+                    <a href="page3.html" class="btn btn-primary" style="text-decoration: none;">
+                        <span>下一題</span> ➔
+                    </a>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="info-panel">
+                <div id="result-box" class="formula-card hidden">
+                    <div class="formula-title">💡 數學小解析</div>
+                    <div id="formula-display" class="formula-context">
+                        (<span style="color:#3b82f6">4</span> × 10) + (<span style="color:#ec4899">6</span> × 10) 
+                        = <span style="color:#3b82f6">40</span> + <span style="color:#ec4899">60</span> 
+                        = <span class="highlight-math">100</span> 公尺
+                    </div>
+                    <p class="description">
+                        小昌在 10 秒內跑了 <span style="color:#3b82f6">40</span> 公尺，
+                        小平跑了 <span style="color:#ec4899">60</span> 公尺。
+                        因為兩個人是往相反方向跑，所以兩人的距離會是兩段長度的 **相加**。
+                    </p>
+                </div>
+                <div id="guide-box" class="formula-card">
+                    <div class="formula-title">📖 教學重點</div>
+                    <p class="description">
+                        小昌速率：4 公尺/秒 (向左跑) <br>
+                        小平速率：6 公尺/秒 (向右跑) <br>
+                        觀察在同一地點出發，**反方向** 同時起跑時，距離呈現「和」的關係。
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 數位數學教材庫 - 反向運動篇</p>
+        </footer>
+    </div>
+
+    <script src="main2.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 追趕問題 - 互動教學動畫 | 小學數學</title>
+    <meta name="description" content="透過動態輸送帶模擬，幫助學生直觀理解追趕問題中的速度差與距離關係。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="badge">單元 5-1</div>
+            <h1>追趕問題互動動畫</h1>
+            <p class="subtitle">觀察貨物在輸送帶上的運動，理解速度差的奧秘</p>
+        </header>
+
+        <main>
+            <!-- Data Dashboard -->
+            <section class="dashboard">
+                <div class="stat-card">
+                    <span class="stat-label">經過時間</span>
+                    <div id="time-val" class="stat-value">0.0</div>
+                    <span class="stat-unit">秒</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">甲 距離 (3m/s)</span>
+                    <div id="dist-a-val" class="stat-value">0.0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">乙 距離 (5m/s)</span>
+                    <div id="dist-b-val" class="stat-value">0.0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">兩者差距</span>
+                    <div id="gap-val" class="stat-value highlight">0.0</div>
+                    <span class="stat-unit">公尺</span>
+                </div>
+            </section>
+
+            <!-- Visual Stage -->
+            <section class="visualizer-card">
+                <div class="stage" id="animation-stage">
+                    <div class="track-container">
+                        <!-- Track A -->
+                        <div class="track-row">
+                            <div class="track-label">甲</div>
+                            <div class="track" id="track-a">
+                                <div class="cargo a" id="cargo-a">
+                                    <span class="cargo-icon">📦</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Track B -->
+                        <div class="track-row">
+                            <div class="track-label">乙</div>
+                            <div class="track" id="track-b">
+                                <div class="cargo b" id="cargo-b">
+                                    <span class="cargo-icon">📦</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gap Line between cargo A and B -->
+                    <div id="gap-indicator">
+                        <div class="gap-label" id="gap-label-text">差距: 0m</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="control-panel slider-container">
+                <div class="slider-header">
+                    <span class="slider-label">拖動時間軸</span>
+                    <span class="slider-hint">一格為 1 秒</span>
+                </div>
+                <input type="range" id="time-slider" min="0" max="10" value="0" step="1" class="modern-slider">
+                <div class="slider-marks">
+                    <span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span>
+                    <span>6s</span><span>7s</span><span>8s</span><span>9s</span><span>10s</span>
+                </div>
+                
+                <div class="nav-controls" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <button id="btn-reset" class="btn btn-outline">
+                        <span>🔄</span> 重設回起點
+                    </button>
+                    <a href="page2.html" class="btn btn-primary" style="text-decoration: none;">
+                        <span>下一題</span> ➔
+                    </a>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="info-panel">
+                <div id="result-box" class="formula-card hidden">
+                    <div class="formula-title">💡 數學小發現</div>
+                    <div class="formula-context">
+                        (<span class="secondary-text">5</span> - <span class="primary-text">3</span>) × <span id="final-time">10</span> 
+                        = <span class="highlight-math" id="result-math">20</span> 公尺
+                    </div>
+                    <p class="description">
+                        乙每秒比甲多前進 <span class="highlight-math">2</span> 公尺。 
+                        所以 <span id="desc-time">10</span> 秒後，乙會比甲多領先 <span class="highlight-math" id="desc-gap">20</span> 公尺。
+                    </p>
+                </div>
+                <div id="guide-box" class="formula-card">
+                    <div class="formula-title">📖 教學重點</div>
+                    <p class="description">
+                        甲速率：3 公尺/秒 <br>
+                        乙速率：5 公尺/秒 <br>
+                        兩者同時、同地出發，觀察距離如何隨時間變化。
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 數位數學教材庫 - 追趕問題篇</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

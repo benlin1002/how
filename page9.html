@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 年齡問題 - 求數年前倍數</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="badge">單元 5-1 (九)</div>
+            <h1>數年前的年齡倍數</h1>
+            <p class="subtitle">已知現在年齡，求幾年前兩人的年齡會符合特定倍數？</p>
+        </header>
+
+        <main>
+            <!-- Data Dashboard -->
+            <section class="dashboard">
+                <div class="stat-card">
+                    <span class="stat-label">時間軸</span>
+                    <div id="years-ago-val" class="stat-value">0</div>
+                    <span class="stat-unit">年前</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">爸爸年齡</span>
+                    <div id="dad-age" class="stat-value">37</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">小傑年齡</span>
+                    <div id="jie-age" class="stat-value">12</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">相差歲數</span>
+                    <div class="stat-value highlight">25</div>
+                </div>
+            </section>
+
+            <!-- Visual Stage -->
+            <section class="visualizer-card" style="min-height: 280px;">
+                <div class="segment-container" id="segment-stage">
+                    <div class="segment-row">
+                        <div class="segment-label">小傑</div>
+                        <div class="segments" id="jie-segments">
+                            <div class="age-unit">1份</div>
+                        </div>
+                        <div id="multiplier-label" class="badge" style="background:var(--accent); margin-left: 10px; display:none;">目前約 3.1 倍</div>
+                    </div>
+
+                    <div class="segment-row">
+                        <div class="segment-label" style="color:#10b981">爸爸</div>
+                        <div class="segments" id="dad-segments">
+                            <!-- JS will generate segments dynamically or we use bars for better scaling -->
+                            <div class="bar primary-gradient" id="dad-bar" style="height: 30px; width: 370px; border-radius: 4px;"></div>
+                        </div>
+                    </div>
+
+                    <div id="diff-bracket" style="position: absolute; right: 0; top: 110px; width: 0;">
+                        <div class="diff-block">
+                            <span id="diff-units-text">相差 5 倍</span>
+                            <div class="diff-label">相差 25 歲</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="control-panel slider-container">
+                <div class="slider-header">
+                    <span class="slider-label">調整時間 (往回推算)</span>
+                    <span class="slider-hint">找找看什麼時候是 6 倍？</span>
+                </div>
+                <input type="range" id="years-slider" min="0" max="11" value="0" step="1" class="modern-slider">
+                <div class="slider-marks">
+                    <span>現在</span><span>7年前 (答案)</span><span>11年前</span>
+                </div>
+                
+                <div class="nav-controls" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="page8.html" class="btn btn-outline" style="text-decoration: none;">
+                        ⬅ <span>上一題</span>
+                    </a>
+                    <button id="btn-reset" class="btn btn-outline">
+                        <span>🔄</span> 重設
+                    </button>
+                    <a href="page10.html" class="btn btn-primary" style="text-decoration: none;">
+                        <span>下一題</span> ➔
+                    </a>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="info-panel">
+                <div id="result-box" class="formula-card hidden">
+                    <div class="formula-title">💡 驚喜發現！</div>
+                    <div class="formula-context">
+                        25 ÷ (<span class="highlight-math">6</span> - 1) = 5 (小傑當時歲數)
+                    </div>
+                    <p class="description">
+                        爸爸和小傑始終相差 **25 歲**。<br>
+                        當爸爸是小傑的 6 倍時，這 25 歲就代表了多出來的 **5 倍**。<br>
+                        所以當年的小傑是 5 歲。這是在 **7 年前**發生的！
+                    </p>
+                </div>
+                <div id="guide-box" class="formula-card">
+                    <div class="formula-title">📖 教題重點</div>
+                    <p class="description">
+                        第一步：先求出年齡差 (37-12=25)<br>
+                        第二步：求出當時基準量 (25÷(6-1)=5)<br>
+                        第三步：現在年歲減去當年歲數 (12-5=7)
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 數位數學教材庫 - 年齡進階篇</p>
+        </footer>
+    </div>
+
+    <script src="main9.js"></script>
+</body>
+</html>

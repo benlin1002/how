@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-1 平均問題 - 分段平均應用</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="badge">單元 5-1 (十一)</div>
+            <h1>分段平均與逆向推算</h1>
+            <p class="subtitle">知道整體的平均與部分段落的平均，求剩餘段落的實際數值</p>
+        </header>
+
+        <main>
+            <!-- Dashboard -->
+            <section class="dashboard" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="stat-card">
+                    <span class="stat-label">三個月平均</span>
+                    <div class="stat-value" style="color:#f43f5e">1.4</div>
+                    <span class="stat-unit">kg/月</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">前兩月平均</span>
+                    <div class="stat-value">1.5</div>
+                    <span class="stat-unit">kg/月</span>
+                </div>
+                <div class="stat-card" style="border: 2px solid var(--accent);">
+                    <span class="stat-label">目前第三個月</span>
+                    <div id="m3-val" class="stat-value highlight">0</div>
+                    <span class="stat-unit">kg</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">總減重量</span>
+                    <div id="total-val" class="stat-value">0</div>
+                    <span class="stat-unit">kg</span>
+                </div>
+            </section>
+
+            <!-- Visual Stage -->
+            <section class="visualizer-card">
+                <div class="bar-chart-container" style="height: 250px;">
+                    <!-- Overall Target Line -->
+                    <div class="avg-line" style="bottom: 140px; border-color: #f43f5e;">
+                        <div class="avg-line-label" style="color:#f43f5e">總平均 1.4kg 預期水平</div>
+                    </div>
+
+                    <div class="bar-item" id="bar-m1" style="height: 150px; background: #94a3b8;">
+                        <span class="bar-value">1.5</span>
+                        <span class="bar-label">第 1 月</span>
+                    </div>
+                    <div class="bar-item" id="bar-m2" style="height: 150px; background: #94a3b8;">
+                        <span class="bar-value">1.5</span>
+                        <span class="bar-label">第 2 月</span>
+                    </div>
+                    <div class="bar-item highlight-bg" id="bar-m3" style="height: 0px;">
+                        <span class="bar-value" id="bar-m3-text">0</span>
+                        <span class="bar-label">第 3 月</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="control-panel slider-container">
+                <div class="slider-header">
+                    <span class="slider-label">調整第三個月的減重度</span>
+                    <span class="slider-hint">要減多少才能讓三個月平均剛好是 1.4kg？</span>
+                </div>
+                <input type="range" id="m3-slider" min="0" max="250" value="0" step="10" class="modern-slider">
+                <div class="slider-marks">
+                    <span>0</span><span>1.0</span><span>1.2 (答案)</span><span>2.5 kg</span>
+                </div>
+                
+                <div class="nav-controls" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <a href="page10.html" class="btn btn-outline" style="text-decoration: none;">
+                        ⬅ <span>上一題</span>
+                    </a>
+                    <button id="btn-reset" class="btn btn-outline">
+                        <span>🔄</span> 重設
+                    </button>
+                    <a href="page12.html" class="btn btn-primary" style="text-decoration: none;">
+                        <span>下一題</span> ➔
+                    </a>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="info-panel">
+                <div id="result-box" class="formula-card hidden">
+                    <div class="formula-title">💡 算出來了！</div>
+                    <div class="formula-context">
+                        1.4 × 3 = 4.2 (三個月理論總合)<br>
+                        1.5 × 2 = 3.0 (前兩月已知總合)<br>
+                        4.2 - 3.0 = <span class="highlight-math">1.2</span> 公斤
+                    </div>
+                    <p class="description">
+                        前兩個月減得比較多（1.5kg），這會把總平均拉高。<br>
+                        所以第三個月只要減 **1.2 公斤**，就能平衡回 1.4 公斤的目標喔！
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 數位數學教材庫 - 平均分段篇</p>
+        </footer>
+    </div>
+
+    <script src="main11.js"></script>
+</body>
+</html>
